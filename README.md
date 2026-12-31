@@ -1,6 +1,6 @@
-# Erik Williams, AI setup
+# AI setup for small business
 
-One page about Erik's AI setup work, with prices, posts, and a contact form. The site is static HTML with no build step and no dependencies.
+One page about AI setup for small businesses, with prices, posts, and a contact form. The site is static HTML with no build step and no dependencies.
 
 ## Add a post
 
