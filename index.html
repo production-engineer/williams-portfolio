@@ -1,631 +1,204 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
-  <title>Erik Williams — Portfolio</title>
-  <meta name="description" content="Portfolio showcase with projects, gallery, resume download, and contact form." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap" rel="stylesheet">
-
-  <style>
-    /* ── Design system tokens ──────────────────── */
-    :root {
-      --bg:     #0a121f;
-      --card:   #162235;
-      --text:   #faf8f5;
-      --muted:  rgba(250,248,245,0.6);
-      --dim:    rgba(250,248,245,0.35);
-      --line:   rgba(255,255,255,0.08);
-      --accent: #2bc93a;
-      --cobalt: #1772dd;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 16px;
-      --max:    1100px;
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg:     #faf8f5;
-        --card:   #ffffff;
-        --text:   #0a121f;
-        --muted:  rgba(10,18,31,0.6);
-        --dim:    rgba(10,18,31,0.4);
-        --line:   rgba(10,18,31,0.08);
-        --shadow: 0 10px 30px rgba(0,0,0,.08);
-      }
-    }
-
-    /* ── Reset ─────────────────────────────────── */
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      font-weight: 450;
-      letter-spacing: 0.013em;
-      background:
-        radial-gradient(900px 600px at 80% 5%,  rgba(43,201,58,0.06),  transparent 60%),
-        radial-gradient(1200px 700px at 10% 10%, rgba(23,114,221,0.07), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-    a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    code {
-      font-size: 0.85em;
-      background: var(--line);
-      padding: 2px 6px; border-radius: 5px;
-    }
-
-    /* ── Floating pill nav ─────────────────────── */
-    header {
-      position: fixed; top: 16px; left: 50%;
-      transform: translateX(-50%); z-index: 50;
-      width: min(var(--max), calc(100vw - 32px));
-      border-radius: 999px;
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      background: rgba(10,18,31,0.6);
-      border: 1px solid rgba(255,255,255,0.08);
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-    header.scrolled {
-      background: rgba(10,18,31,0.92);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
-    }
-    @media (prefers-color-scheme: light) {
-      header             { background: rgba(250,248,245,0.72); border-color: rgba(10,18,31,0.08); }
-      header.scrolled    { background: rgba(250,248,245,0.96); box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
-    }
-    .nav {
-      padding: 10px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 600; letter-spacing: .2px; white-space: nowrap;
-    }
-    .brand:hover { text-decoration: none; }
-    .brand .ac { color: var(--accent); }
-    .logo {
-      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--cobalt));
-    }
-    .navlinks { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-
-    /* ── Buttons & pills ───────────────────────── */
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--line);
-      font-size: 13.5px; color: var(--muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 20px; border-radius: 999px;
-      background: var(--accent); color: #0a121f;
-      border: 1px solid transparent;
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-weight: 600; font-size: 13.5px; letter-spacing: 0.013em;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .btn:hover {
-      text-decoration: none; filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(43,201,58,0.25);
-    }
-    .btn.secondary {
-      background: transparent; color: var(--text);
-      border-color: var(--line);
-    }
-    .btn.secondary:hover {
-      border-color: var(--accent); color: var(--accent);
-      filter: none; box-shadow: none;
-    }
-
-    /* ── Layout ────────────────────────────────── */
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 84px 20px 64px; }
-    .hero {
-      padding: 32px 0 22px;
-      display: grid; grid-template-columns: 1.35fr .65fr;
-      gap: 18px; align-items: start;
-    }
-    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
-
-    /* ── Cards ─────────────────────────────────── */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: border-color 0.3s;
-    }
-    .hero .card { padding: 28px; }
-
-    /* ── Hero ──────────────────────────────────── */
-    .eyebrow {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-    }
-    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -.5px; }
-    .sub { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0 0 16px; }
-    .ctaRow { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-    .metaGrid { display: grid; gap: 10px; padding: 16px; }
-    .metaItem {
-      padding: 14px; border-radius: 14px;
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--card) 60%, var(--bg));
-    }
-    .metaItem .k {
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--dim); margin-bottom: 6px;
-    }
-    .metaItem .v { font-weight: 600; }
-
-    /* ── Sections ──────────────────────────────── */
-    .section { margin-top: 32px; }
-    .sectionHead {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 12px; margin-bottom: 14px;
-    }
-    .sectionHead h2 { margin: 0; font-size: 24px; }
-    .sectionHead p { margin: 0; color: var(--muted); font-size: 13.5px; }
-
-    /* ── Projects ──────────────────────────────── */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    .proj { padding: 18px; }
-    .projTop {
-      display: flex; justify-content: space-between;
-      gap: 12px; align-items: flex-start; margin-bottom: 10px;
-    }
-    .tag {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--accent);
-      border: 1px solid rgba(43,201,58,0.3);
-      background: rgba(43,201,58,0.08);
-      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .proj h3 { margin: 0; font-size: 17px; }
-    .proj p { margin: 8px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .proj .links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .mini { font-size: 13px; color: var(--dim); }
-    .mini a { color: var(--text); }
-    .mini a:hover { text-decoration: underline; }
-
-    /* ── Gallery ───────────────────────────────── */
-    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
-    .shot {
-      grid-column: span 4; overflow: hidden;
-      border-radius: var(--radius); border: 1px solid var(--line);
-      background: var(--card); box-shadow: var(--shadow);
-      cursor: pointer; min-height: 180px;
-      display: flex; align-items: stretch;
-      transition: border-color 0.2s;
-    }
-    .shot:hover { border-color: rgba(43,201,58,0.35); }
-    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    @media (max-width: 900px) { .shot { grid-column: span 6; } }
-    @media (max-width: 560px) { .shot { grid-column: span 12; } }
-
-    /* ── Writing ───────────────────────────────── */
-    .blogList { display: grid; gap: 10px; }
-    .post { padding: 16px 18px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-    .post h3 { margin: 0 0 5px; font-size: 16px; }
-    .post .meta { color: var(--muted); font-size: 12.5px; }
-
-    /* ── Contact ───────────────────────────────── */
-    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 820px) { .contact { grid-template-columns: 1fr; } }
-    form { padding: 18px; }
-    label {
-      display: block; font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--dim); margin: 12px 0 6px;
-    }
-    input, textarea {
-      width: 100%; padding: 11px 14px; border-radius: 12px;
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--card) 70%, var(--bg));
-      color: var(--text);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 14px; letter-spacing: 0.013em;
-      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    input:focus, textarea:focus {
-      border-color: rgba(43,201,58,0.5);
-      box-shadow: 0 0 0 3px rgba(43,201,58,0.12);
-    }
-    .formRow { display: flex; gap: 10px; }
-    .formRow > div { flex: 1; }
-
-    /* ── Toast ─────────────────────────────────── */
-    .toast {
-      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
-      padding: 10px 18px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--card);
-      box-shadow: var(--shadow); color: var(--text);
-      font-size: 13px; display: none; z-index: 50;
-      backdrop-filter: blur(20px);
-    }
-
-    /* ── Footer ────────────────────────────────── */
-    footer {
-      margin-top: 40px; padding-top: 20px;
-      border-top: 1px solid var(--line);
-      color: var(--dim); font-size: 13px;
-      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-
-    /* ── Modal ─────────────────────────────────── */
-    dialog {
-      width: min(980px, 92vw); border: none; border-radius: 20px; padding: 0;
-      background: var(--card); color: var(--text);
-      box-shadow: 0 20px 60px rgba(0,0,0,.5);
-    }
-    dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
-    .modalHead {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 18px; border-bottom: 1px solid var(--line);
-    }
-    .modalBody { padding: 16px 18px 18px; }
-    .xbtn {
-      border: 1px solid var(--line); background: transparent; color: var(--text);
-      padding: 7px 12px; border-radius: 999px; cursor: pointer;
-      font-family: 'DM Sans', system-ui, sans-serif;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .xbtn:hover { border-color: var(--accent); color: var(--accent); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erik Williams, AI setup</title>
+<meta name="claude:search" content="A one-page website for Erik Williams, who sets up AI for small business office work. It lists three services with prices, shows a sample invoice reminder waiting for approval, and has a posts section and a contact form. Light and dark themes, serif headings, green buttons.">
+<meta name="description" content="Erik Williams helps small businesses set up AI for email, reports, invoices, and scheduling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@400;450;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf2f6,#0a121f);--surface:light-dark(#d3e8f7,#162235);--card:light-dark(#faf8f5,#2e3b50);--feature:light-dark(#f9f3d6,#161f54);
+--ink:light-dark(#0a121f,#faf8f5);--muted:light-dark(rgb(10 18 31/.72),rgb(250 248 245/.76));
+--line:light-dark(rgb(10 18 31/.14),rgb(250 248 245/.16));--field:light-dark(rgb(10 18 31/.55),rgb(250 248 245/.55));
+--link:light-dark(#07607f,#2bc93a);--nav:light-dark(rgb(250 248 245/.9),rgb(10 18 31/.9))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.25rem,5.5vw,3.5rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:18px}
+section{padding-block:clamp(56px,8vw,88px)}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+header{position:sticky;top:12px;z-index:5;max-width:1080px;margin:12px auto 0;padding-inline:12px}
+nav{display:flex;align-items:center;justify-content:space-between;background:var(--nav);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 18px;backdrop-filter:blur(20px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--link)}
+.brand{font:700 17px "PT Serif",Georgia,serif;white-space:nowrap}
+.links{display:flex}
+.links a{font-size:15px;padding-inline:clamp(6px,2vw,14px)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border:0;border-radius:999px;background:#2bc93a;color:#0a121f;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease-out}
+.button:disabled{opacity:.6;cursor:wait}
+@media(hover:hover){.button:hover:enabled,a.button:hover{transform:translateY(-2px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,72px);align-items:center}
+.hero p{margin-top:20px;font-size:1.15rem}
+.hero .button{margin-top:28px}
+figure{margin:0}
+figcaption{margin-top:14px}
+.sample{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgb(10 18 31/.12)}
+.sample dl{margin:0;display:grid;gap:16px}
+.sample dt{font-weight:600}
+.sample dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+.sample .wait{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-weight:600}
+.offer{background:var(--surface)}
+.services{margin-top:12px}
+.service{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 48px;padding-block:30px;border-bottom:1px solid var(--line)}
+.price{margin-top:6px;font-size:1.35rem;font-weight:700}
+.price span{font-size:16px;font-weight:450;color:var(--muted)}
+.terms{margin-top:30px;max-width:68ch}
+.post{max-width:70ch;margin-top:32px}
+.post time{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.post p{margin-top:1.4em;font-size:18px;line-height:1.85}
+.none{margin-top:16px}
+.contact{background:var(--feature)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,72px)}
+.contact h2+p{margin-top:16px}
+label{display:block;margin:0 0 6px;font-weight:600;font-size:16px}
+input,textarea{display:block;width:100%;margin-bottom:20px;padding:12px 14px;border:1px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink);font:450 16px/1.5 Inter,system-ui,sans-serif}
+textarea{min-height:150px;resize:vertical}
+.trap{position:absolute;left:-9999px}
+#status{margin-top:16px;font-weight:600}
+footer{padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.hero,.service,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){nav{padding-inline:12px 4px}.brand{font-size:15px}.links a{font-size:14px;padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
 </head>
-
 <body>
-  <header id="siteHeader">
-    <div class="nav">
-      <a class="brand" href="#top">
-        <div class="logo" aria-hidden="true"></div>
-        <div>Erik <span class="ac">Williams</span></div>
-      </a>
+<header>
+<nav aria-label="Main">
+<a class="brand" href="#top">Erik Williams</a>
+<div class="links"><a href="#prices">Prices</a><a href="#posts">Posts</a><a href="#contact">Contact</a></div>
+</nav>
+</header>
 
-      <nav class="navlinks" aria-label="Primary">
-        <a class="pill" href="#projects">Projects</a>
-        <a class="pill" href="#gallery">Gallery</a>
-        <a class="pill" href="#writing">Writing</a>
-        <a class="pill" href="#contact">Contact</a>
-        <a class="btn" href="./resume.pdf" download>Resume</a>
-      </nav>
-    </div>
-  </header>
+<main id="top">
+<section>
+<div class="wrap hero">
+<div>
+<h1>Get your paperwork done faster with AI</h1>
+<p>I can help your small business set up AI for the work that eats up your week: email, reports, invoices, and scheduling.</p>
+<p>You pick the task. I set it up with you, train your team, and stay available while you get used to it.</p>
+<a class="button" href="#contact">Write to Erik</a>
+</div>
+<figure>
+<div class="sample">
+<dl>
+<div><dt>Task</dt><dd>Remind customers about late invoices</dd></div>
+<div><dt>AI finds</dt><dd>Invoice 204 is 12 days late</dd></div>
+<div><dt>AI drafts</dt><dd>&ldquo;Hi Sam, invoice 204 was due on the 3rd. Could you let me know when to expect payment?&rdquo;</dd></div>
+</dl>
+<p class="wait">Waiting for a person to approve</p>
+</div>
+<figcaption class="small muted">Made-up example. A person on your team approves anything that goes to a customer or moves money.</figcaption>
+</figure>
+</div>
+</section>
 
-  <main class="wrap">
-    <section class="hero" id="top">
-      <div class="card">
-        <div class="eyebrow">Portfolio</div>
-        <h1>Design-forward work with pragmatic execution.</h1>
-        <p class="sub">
-          Replace this text with your positioning. Example: "I build clear, durable systems and the interfaces people actually want to use."
-          This single-file site is static and GitHub Pages friendly.
-        </p>
+<section class="offer" id="prices">
+<div class="wrap">
+<h2>What does AI setup cost?</h2>
+<div class="services">
+<div class="service">
+<div><h3>Find the right task</h3><p class="price">$500</p></div>
+<p>We spend 90 minutes going through how your office works. You get a one-page plan with the three best tasks to start with, what each would cost to run, and what AI should not touch. If you go ahead with setup, the $500 counts toward it.</p>
+</div>
+<div class="service">
+<div><h3>Set up one task</h3><p class="price">$2,500</p></div>
+<p>I set up one task from start to finish, test it on your real work, and train up to five people. You also get written instructions and 30 days of help.</p>
+</div>
+<div class="service">
+<div><h3>Keep it working</h3><p class="price">$300 <span>a month, optional</span></p></div>
+<p>Up to two hours of help each month for fixes, questions, and small changes. Cancel any time.</p>
+</div>
+</div>
+<p class="terms muted">AI subscriptions are separate, and you pay for them directly.</p>
+</div>
+</section>
 
-        <div class="ctaRow">
-          <a class="btn" href="#projects">View Projects</a>
-          <a class="btn secondary" href="#contact">Contact Me</a>
-          <a class="btn secondary" href="./resume.pdf" download>Resume (PDF)</a>
-        </div>
+<section id="posts">
+<div class="wrap">
+<h2>Ideas about AI</h2>
+<p class="none muted">No posts yet.</p>
+</div>
+</section>
 
-        <p class="mini" style="margin-top:14px;">
-          Links: <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a> ·
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a> ·
-          <a href="#writing">Writing</a>
-        </p>
-      </div>
+<section class="contact" id="contact">
+<div class="wrap">
+<div>
+<h2>Which task do you want off your desk?</h2>
+<p class="muted">Tell me what the task is and how often it comes up.</p>
+</div>
+<form id="form">
+<label for="name">Name</label>
+<input id="name" name="name" autocomplete="name" maxlength="200" required>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="message">Message</label>
+<textarea id="message" name="message" maxlength="5000" required></textarea>
+<input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="button" id="send">Send message</button>
+<p id="status" role="status"></p>
+</form>
+</div>
+</section>
+</main>
 
-      <aside class="metaGrid card" style="box-shadow:none;">
-        <div class="metaItem">
-          <div class="k">Focus</div>
-          <div class="v">Portfolio, UI, Systems</div>
-        </div>
-        <div class="metaItem">
-          <div class="k">Location</div>
-          <div class="v">Alaska</div>
-        </div>
-        <div class="metaItem">
-          <div class="k">Availability</div>
-          <div class="v">Open to projects</div>
-        </div>
-        <div class="metaItem">
-          <div class="k">Email</div>
-          <div class="v"><a href="mailto:erik@example.com">erik@example.com</a></div>
-        </div>
-      </aside>
-    </section>
+<footer>
+<div class="wrap small">
+<span>Erik Williams</span>
+<a href="#top">Back to top</a>
+</div>
+</footer>
 
-    <section class="section" id="projects">
-      <div class="sectionHead">
-        <div>
-          <h2>Projects</h2>
-          <p>Curated work. Replace with real content.</p>
-        </div>
-        <a class="pill" href="#contact">Hire me</a>
-      </div>
+<script>
+{
+const FORM_ENDPOINT = "";
+const form = document.getElementById("form");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+const fields = ["name", "email", "message"].map(id => document.getElementById(id));
 
-      <div class="grid">
-        <article class="card proj">
-          <div class="projTop">
-            <h3>Pass the Story</h3><span class="tag">Game</span>
-          </div>
-          <p>A collaborative writing game: add 140 characters, then pass the page. You only see the last line before you write your own.</p>
-          <div class="links">
-            <a class="pill" href="./pass-the-story.html">Play</a>
-          </div>
-        </article>
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!FORM_ENDPOINT) {
+    console.log("contact form: no endpoint set, message not sent");
+    status.textContent = "Your message was not sent. This page is a preview, and the form is not connected yet.";
+    return;
+  }
+  send.disabled = true;
+  status.textContent = "Sending your message.";
+  try {
+    const reply = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+    console.log("contact form: service answered", reply.status);
+    if (!reply.ok) throw new Error(`form service answered ${reply.status}`);
+    form.reset();
+    status.textContent = "Your message was sent.";
+  } catch (error) {
+    console.error("contact form: send failed", error);
+    status.textContent = "Your message was not sent. What you typed is still here. Try again.";
+  } finally {
+    send.disabled = false;
+  }
+});
 
-        <article class="card proj">
-          <div class="projTop">
-            <h3>Project Two</h3><span class="tag">Design</span>
-          </div>
-          <p>What the user needed, the design decisions, and why they mattered.</p>
-          <div class="links">
-            <a class="pill" href="#" onclick="openModal('Project Two','Add details: approach, iterations, and final results.'); return false;">Details</a>
-            <a class="pill" href="#" target="_blank" rel="noreferrer">Prototype</a>
-          </div>
-        </article>
-
-        <article class="card proj">
-          <div class="projTop">
-            <h3>Project Three</h3><span class="tag">Build</span>
-          </div>
-          <p>Highlight technical choices and tradeoffs. Link to writeup or repo.</p>
-          <div class="links">
-            <a class="pill" href="#" onclick="openModal('Project Three','Add architecture notes and what you would do next.'); return false;">Details</a>
-            <a class="pill" href="#" target="_blank" rel="noreferrer">Writeup</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="gallery">
-      <div class="sectionHead">
-        <div>
-          <h2>Gallery</h2>
-          <p>Drop images into <code>/images</code> and update src paths.</p>
-        </div>
-        <a class="pill" href="#top">Back to top</a>
-      </div>
-
-      <div class="gallery">
-        <figure class="shot" onclick="openImage('./images/shot1.jpg','Shot 1')">
-          <img src="./images/shot1.jpg" alt="Shot 1 (replace with your image)" onerror="this.replaceWith(placeholderFigure('Add images at /images/shot1.jpg'))" />
-        </figure>
-        <figure class="shot" onclick="openImage('./images/shot2.jpg','Shot 2')">
-          <img src="./images/shot2.jpg" alt="Shot 2 (replace with your image)" onerror="this.replaceWith(placeholderFigure('Add images at /images/shot2.jpg'))" />
-        </figure>
-        <figure class="shot" onclick="openImage('./images/shot3.jpg','Shot 3')">
-          <img src="./images/shot3.jpg" alt="Shot 3 (replace with your image)" onerror="this.replaceWith(placeholderFigure('Add images at /images/shot3.jpg'))" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="writing">
-      <div class="sectionHead">
-        <div>
-          <h2>Writing</h2>
-          <p>Static posts. Edit the list in this HTML.</p>
-        </div>
-      </div>
-
-      <div class="blogList">
-        <article class="card post">
-          <div>
-            <h3><a href="#" onclick="openModal('Post: Designing for clarity','Write the post body here. Keep it short or link out.'); return false;">Designing for clarity</a></h3>
-            <div class="meta">Jan 2026 · 4 min read</div>
-          </div>
-          <a class="pill" href="#" onclick="openModal('Post: Designing for clarity','Write the post body here. Keep it short or link out.'); return false;">Read</a>
-        </article>
-
-        <article class="card post">
-          <div>
-            <h3><a href="#" onclick="openModal('Post: Systems that survive reality','Write the post body here.'); return false;">Systems that survive reality</a></h3>
-            <div class="meta">Dec 2025 · 6 min read</div>
-          </div>
-          <a class="pill" href="#" onclick="openModal('Post: Systems that survive reality','Write the post body here.'); return false;">Read</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="sectionHead">
-        <div>
-          <h2>Contact Me</h2>
-          <p>Works on GitHub Pages. Optionally posts to a form endpoint.</p>
-        </div>
-      </div>
-
-      <div class="contact">
-        <form class="card" id="contactForm">
-          <div class="formRow">
-            <div>
-              <label for="name">Name</label>
-              <input id="name" name="name" autocomplete="name" required />
-            </div>
-            <div>
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
-            </div>
-          </div>
-
-          <label for="subject">Subject</label>
-          <input id="subject" name="subject" required />
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" required></textarea>
-
-          <div class="ctaRow" style="margin-top:16px;">
-            <button class="btn" type="submit">Send</button>
-            <button class="btn secondary" type="button" onclick="fillTemplate()">Use template</button>
-          </div>
-
-          <p class="mini" style="margin:12px 0 0;">
-            If you set <code>CONTACT_ENDPOINT</code> in the JS config below, it will POST there (Formspree/Getform).
-            Otherwise it opens your mail client.
-          </p>
-        </form>
-
-        <div class="card" style="padding:16px;">
-          <div class="metaItem" style="margin-bottom:10px;">
-            <div class="k">Preferred</div>
-            <div class="v">Email</div>
-            <div class="mini">erik@example.com</div>
-          </div>
-          <div class="metaItem" style="margin-bottom:10px;">
-            <div class="k">Response time</div>
-            <div class="v">1 to 2 business days</div>
-          </div>
-          <div class="metaItem">
-            <div class="k">What to include</div>
-            <div class="v">Timeline, budget, goals</div>
-            <div class="mini">Links to references help.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>© <span id="year"></span> Erik Williams</div>
-      <div class="mini">
-        Built as a static site for GitHub Pages ·
-        <a href="./resume.pdf" download>Resume</a>
-      </div>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <dialog id="modal">
-    <div class="modalHead">
-      <div style="font-weight:650;" id="modalTitle">Title</div>
-      <button class="xbtn" onclick="closeModal()">Close</button>
-    </div>
-    <div class="modalBody" id="modalBody"></div>
-  </dialog>
-
-  <dialog id="imgModal">
-    <div class="modalHead">
-      <div style="font-weight:650;" id="imgTitle">Image</div>
-      <button class="xbtn" onclick="document.getElementById('imgModal').close()">Close</button>
-    </div>
-    <div class="modalBody" style="padding:0;">
-      <img id="imgFull" alt="" style="width:100%; height:auto; display:block; border-bottom-left-radius:18px; border-bottom-right-radius:18px;" />
-    </div>
-  </dialog>
-
-  <script>
-    const CONFIG = {
-      CONTACT_ENDPOINT: "",
-      CONTACT_EMAIL_FALLBACK: "erik@example.com"
-    };
-
-    // Floating nav scroll behavior
-    const siteHeader = document.getElementById("siteHeader");
-    window.addEventListener("scroll", () => {
-      siteHeader.classList.toggle("scrolled", window.scrollY > 20);
-    }, { passive: true });
-
-    function toast(msg){
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
-    }
-
-    function openModal(title, body){
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML =
-        `<div style="color:var(--muted); line-height:1.6; font-size:14px;">${escapeHtml(body).replace(/\n/g,"<br/>")}</div>`;
-      document.getElementById("modal").showModal();
-    }
-
-    function closeModal(){ document.getElementById("modal").close(); }
-
-    function openImage(src, title){
-      document.getElementById("imgTitle").textContent = title || "Image";
-      const img = document.getElementById("imgFull");
-      img.src = src; img.alt = title || "Image";
-      document.getElementById("imgModal").showModal();
-    }
-
-    function escapeHtml(s){
-      return String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    }
-
-    function placeholderFigure(text){
-      const d = document.createElement("div");
-      d.style.cssText = "padding:16px; color:var(--muted); display:flex; align-items:center; justify-content:center; text-align:center; width:100%;";
-      d.textContent = text;
-      return d;
-    }
-
-    function fillTemplate(){
-      const s = document.getElementById("subject");
-      const m = document.getElementById("message");
-      if (!s.value) s.value = "Project inquiry";
-      if (!m.value) m.value =
-`What I'm building:
-Timeline:
-Budget range:
-Links / references:
-Decision makers:`;
-      toast("Template inserted");
-    }
-
-    function init(){
-      document.getElementById("year").textContent = String(new Date().getFullYear());
-
-      const form = document.getElementById("contactForm");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = Object.fromEntries(new FormData(form).entries());
-
-        if (CONFIG.CONTACT_ENDPOINT){
-          try{
-            const res = await fetch(CONFIG.CONTACT_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type":"application/json" },
-              body: JSON.stringify(data)
-            });
-            if (!res.ok) throw new Error("Bad status " + res.status);
-            form.reset();
-            toast("Sent. Thank you.");
-          }catch(err){
-            console.error(err);
-            toast("Send failed. Using email fallback.");
-            mailtoFallback(data);
-          }
-        }else{
-          mailtoFallback(data);
-        }
-      });
-    }
-
-    function mailtoFallback(data){
-      const to = CONFIG.CONTACT_EMAIL_FALLBACK || "erik@example.com";
-      const subj = encodeURIComponent(String(data.subject || "Portfolio inquiry"));
-      const body = encodeURIComponent(
-        `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message || ""}`
-      );
-      window.location.href = `mailto:${encodeURIComponent(to)}?subject=${subj}&body=${body}`;
-    }
-
-    init();
-  </script>
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => fields.map(field => field.value));
+hot?.ready?.(saved => { if (Array.isArray(saved)) fields.forEach((field, i) => { field.value ||= saved[i] ?? ""; }); });
+}
+</script>
 </body>
 </html>
