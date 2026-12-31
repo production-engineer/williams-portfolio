@@ -410,7 +410,7 @@
       lastEl.textContent = "This is the start of the story. Write the opening line.";
       lastEl.className = "last-segment empty";
     } else {
-      const prevText = """ + segments[segments.length - 1].text + """;
+      const prevText = "\u201c" + segments[segments.length - 1].text + "\u201d";
       if (currentCard.hidesPrev) {
         lastEl.textContent = prevText;
         lastEl.className = "last-segment hidden-prev";
